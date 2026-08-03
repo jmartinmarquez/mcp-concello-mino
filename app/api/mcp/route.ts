@@ -77,7 +77,7 @@ export async function GET(req: Request) {
   const encoder = new TextEncoder();
 
   const transport = new SSEServerTransport('/api/mcp', {
-    send: async (event) => {
+    send: async (event: any) => {
       await writer.write(encoder.encode(`event: ${event.event}\ndata: ${JSON.stringify(event.data)}\n\n`));
     },
   } as any);
