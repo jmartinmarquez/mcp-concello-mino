@@ -1,6 +1,8 @@
 // app/api/[transport]/route.ts
 //
-// Servidor MCP del Concello de Miño reescrito sobre @vercel/mcp-adapter.
+// Servidor MCP del Concello de Miño reescrito sobre mcp-handler.
+// (NO uses @vercel/mcp-adapter: su versión "latest" en npm, la 0.3.2, es un
+//  paquete vacío sin código; se renombró a mcp-handler.)
 // El adaptador se encarga del sobre JSON-RPC, del ciclo de vida
 // (initialize / notifications/initialized / ...) y del transporte
 // Streamable HTTP. Tú solo defines tools.
@@ -10,7 +12,7 @@
 // final sigue siendo https://mcp-concello-mino.vercel.app/api/mcp,
 // así no tienes que tocar la config de Claude Desktop.
 
-import { createMcpHandler } from '@vercel/mcp-adapter';
+import { createMcpHandler } from 'mcp-handler';
 import { z } from 'zod';
 
 const handler = createMcpHandler(
