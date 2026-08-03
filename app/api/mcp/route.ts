@@ -10,7 +10,7 @@ const handler = createMcpHandler((server) => {
     },
     async ({ limite = 5 }) => {
       try {
-        // Ejemplo de consulta a la API abierta de contratación pública (Plataforma del Estado)
+        // Es un Ejemplo de consulta a la API abierta de contratación pública (Plataforma del Estado)
         // Buscamos licitaciones que contengan el término "Miño" o filtramos por entidad adjudicadora
         const url = `https://contrataciondelestado.es/sindicacion/sindicacion64?q=Miño`;
         
